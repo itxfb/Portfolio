@@ -2,754 +2,231 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Faizan Khan — Enterprise .NET & Full-Stack Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --ink:#0d0f14;
-  --paper:#f7f5f0;
-  --cream:#ede9e0;
-  --gold:#c8933a;
-  --gold-light:#e8b96a;
-  --deep:#1a1f2e;
-  --blue:#1e4fd8;
-  --blue-light:#4a76f8;
-  --success:#1a7c4e;
-  --muted:#6b6f7a;
-  --border:#ddd9d0;
-  --card-bg:#ffffff;
-  --shadow:0 2px 24px rgba(0,0,0,0.08);
-  --shadow-lg:0 8px 48px rgba(0,0,0,0.12);
-}
-html{scroll-behavior:smooth;font-size:18px}
-body{background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(247,245,240,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4vw}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:68px}
-.nav-brand{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em}
-.nav-brand span{color:var(--gold)}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{background:var(--blue);color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-size:0.85rem;font-weight:700;letter-spacing:0.03em;transition:background 0.2s}
-.nav-cta:hover{background:var(--blue-light)}
-
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:0;padding-top:68px;overflow:hidden}
-.hero-left{padding:7vw 4vw 5vw 6vw;display:flex;flex-direction:column;justify-content:center;background:var(--deep);color:#fff;position:relative;overflow:hidden}
-.hero-left::after{content:'';position:absolute;bottom:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(200,147,58,0.18) 0%,transparent 70%);pointer-events:none}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(200,147,58,0.15);border:1px solid rgba(200,147,58,0.3);color:var(--gold-light);padding:8px 18px;border-radius:100px;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2.2rem}
-.hero-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
-.hero-name{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:0.92;letter-spacing:-0.04em;margin-bottom:1.8rem;color:#fff}
-.hero-name em{font-style:italic;color:var(--gold-light);display:block}
-.hero-pitch{font-size:1.1rem;line-height:1.75;color:rgba(255,255,255,0.72);margin-bottom:2.5rem;max-width:480px}
-.hero-pitch strong{color:#fff;font-weight:700}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-gold{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:700;font-size:1rem;transition:all 0.2s;letter-spacing:0.01em}
-.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
-.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:rgba(255,255,255,0.8);padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:600;font-size:1rem;border:1px solid rgba(255,255,255,0.25);transition:all 0.2s}
-.btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4)}
-
-.hero-right{background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4rem 3rem;position:relative}
-.hero-right canvas{width:100%;max-width:420px;height:420px;display:block}
-.availability-badge{position:absolute;top:3rem;right:3rem;background:var(--success);color:#fff;padding:8px 16px;border-radius:100px;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;display:flex;align-items:center;gap:8px}
-.avail-dot{width:6px;height:6px;background:#6edf9e;border-radius:50%;animation:pulse 1.5s ease infinite}
-
-/* TRUST BAR */
-.trust-bar{background:var(--deep);padding:2.5rem 6vw;display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid rgba(255,255,255,0.06)}
-.trust-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;flex-wrap:wrap;gap:0}
-.trust-item{flex:1;min-width:140px;padding:0 2rem;border-right:1px solid rgba(255,255,255,0.08);text-align:center}
-.trust-item:last-child{border-right:none}
-.trust-num{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;color:var(--gold-light);line-height:1;display:block;letter-spacing:-0.02em}
-.trust-label{font-size:0.72rem;color:rgba(255,255,255,0.5);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;display:block}
-
-/* SECTION COMMON */
-.section{padding:6rem 6vw}
-.section-inner{max-width:1200px;margin:0 auto}
-.section-tag{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.4rem}
-.section-tag::before{content:'';width:28px;height:2px;background:var(--blue);display:block}
-h2.section-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,3.5vw,3.2rem);letter-spacing:-0.03em;line-height:1.05;margin-bottom:1.2rem;color:var(--ink)}
-.section-subtitle{font-size:1.05rem;color:var(--muted);max-width:600px;line-height:1.7;margin-bottom:3.5rem}
-
-/* SERVICES */
-.services-section{background:var(--deep);color:#fff}
-.services-section .section-tag{color:var(--gold-light)}
-.services-section .section-tag::before{background:var(--gold)}
-.services-section h2{color:#fff}
-.services-section .section-subtitle{color:rgba(255,255,255,0.6)}
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06)}
-.service-card{background:rgba(255,255,255,0.03);padding:2.5rem;transition:background 0.25s;cursor:default;position:relative;overflow:hidden}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
-.service-card:hover{background:rgba(255,255,255,0.07)}
-.service-card:hover::before{transform:scaleX(1)}
-.svc-number{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:rgba(200,147,58,0.15);line-height:1;margin-bottom:1.2rem;letter-spacing:-0.04em}
-.svc-title{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.8rem;letter-spacing:-0.02em}
-.svc-desc{color:rgba(255,255,255,0.6);font-size:0.92rem;line-height:1.75;margin-bottom:1.5rem}
-.svc-tags{display:flex;flex-wrap:wrap;gap:6px}
-.svc-tag{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.65);padding:4px 11px;border-radius:3px;font-size:0.73rem;letter-spacing:0.03em}
-
-/* PROJECTS */
-.projects-section{background:var(--cream)}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
-.proj-card{background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:transform 0.25s,box-shadow 0.25s;display:flex;flex-direction:column}
-.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.proj-header{padding:2rem 2rem 1.2rem;background:var(--deep);position:relative;overflow:hidden}
-.proj-header::after{content:'';position:absolute;bottom:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(200,147,58,0.12) 0%,transparent 70%)}
-.proj-icon-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
-.proj-icon{width:48px;height:48px;border-radius:10px;background:rgba(200,147,58,0.15);border:1px solid rgba(200,147,58,0.25);display:flex;align-items:center;justify-content:center;font-size:22px}
-.proj-org-badge{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);padding:4px 12px;border-radius:100px;font-size:0.7rem;font-weight:600;letter-spacing:0.06em}
-.proj-name{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.4rem}
-.proj-impact{font-size:0.82rem;color:var(--gold-light);font-weight:600;letter-spacing:0.04em}
-.proj-body{padding:1.5rem 2rem 2rem;flex:1;display:flex;flex-direction:column}
-.proj-desc{color:var(--muted);font-size:0.92rem;line-height:1.75;margin-bottom:1.2rem;flex:1}
-.proj-stack{display:flex;flex-wrap:wrap;gap:5px}
-.proj-tech{background:rgba(30,79,216,0.07);border:1px solid rgba(30,79,216,0.15);color:var(--blue);padding:3px 10px;border-radius:3px;font-size:0.72rem;font-weight:600;letter-spacing:0.03em}
-
-/* EXPERIENCE */
-.exp-timeline{display:flex;flex-direction:column;gap:0}
-.exp-item{display:grid;grid-template-columns:220px 1fr;gap:3rem;padding:3rem 0;border-bottom:1px solid var(--border)}
-.exp-item:first-child{border-top:1px solid var(--border)}
-.exp-meta{padding-top:4px}
-.exp-period{font-size:0.8rem;color:var(--muted);letter-spacing:0.04em;margin-bottom:5px;font-weight:600}
-.exp-company{font-size:0.85rem;color:var(--blue);font-weight:700;letter-spacing:0.04em}
-.exp-loc{font-size:0.75rem;color:var(--muted);margin-top:4px}
-.exp-content .exp-role{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.8rem;color:var(--ink)}
-.exp-content .exp-desc{color:var(--muted);font-size:0.95rem;line-height:1.8;margin-bottom:1.2rem;max-width:620px}
-.exp-highlights{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem}
-.exp-highlights li{display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--ink);line-height:1.6}
-.exp-highlights li::before{content:'→';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px}
-.exp-tags{display:flex;flex-wrap:wrap;gap:6px}
-.exp-tag{background:rgba(30,79,216,0.06);border:1px solid rgba(30,79,216,0.14);color:var(--blue);padding:4px 11px;border-radius:3px;font-size:0.73rem;font-weight:600}
-
-/* WHY ME */
-.why-section{background:var(--deep);color:#fff}
-.why-section h2{color:#fff}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:3rem}
-.why-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:2rem;transition:border-color 0.2s}
-.why-card:hover{border-color:rgba(200,147,58,0.35)}
-.why-icon{font-size:2rem;margin-bottom:1rem;display:block}
-.why-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
-.why-text{color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.75}
-
-/* SKILLS */
-.skills-section{background:var(--paper)}
-.skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
-.skill-group{margin-bottom:2rem}
-.skill-group-name{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1.5rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border)}
-.skill-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-.skill-name{font-size:0.95rem;color:var(--ink);font-weight:500}
-.skill-bar-bg{width:130px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
-.skill-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:2px;animation:growBar 1.5s ease both}
-@keyframes growBar{from{width:0!important}}
-.all-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2.5rem}
-.tag-pill{background:var(--cream);border:1px solid var(--border);color:var(--ink);padding:6px 14px;border-radius:4px;font-size:0.8rem;font-weight:600;transition:all 0.15s}
-.tag-pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-
-/* CONTACT / CTA */
-.cta-section{background:var(--ink);color:#fff;padding:7rem 6vw;text-align:center}
-.cta-inner{max-width:700px;margin:0 auto}
-.cta-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(200,147,58,0.15);border:1px solid rgba(200,147,58,0.3);color:var(--gold-light);padding:8px 18px;border-radius:100px;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem}
-.cta-title{font-family:'Fraunces',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;letter-spacing:-0.04em;line-height:1;margin-bottom:1.5rem;color:#fff}
-.cta-title em{font-style:italic;color:var(--gold-light)}
-.cta-desc{font-size:1.05rem;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:3rem}
-.cta-contacts{display:flex;flex-direction:column;gap:1rem;align-items:center;margin-bottom:3rem}
-.cta-link{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:16px 24px;border-radius:8px;text-decoration:none;font-size:1rem;font-weight:500;transition:all 0.2s;width:100%;max-width:420px}
-.cta-link:hover{background:rgba(255,255,255,0.1);border-color:rgba(200,147,58,0.4);color:var(--gold-light)}
-.cta-link-icon{width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-
-/* FOOTER */
-footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding:2rem 6vw;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,0.35);font-size:0.8rem}
-
-/* SCROLL */
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--paper)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .hero-right{padding:3rem 2rem;order:-1}
-  .hero-right canvas{height:260px}
-  nav .nav-links{display:none}
-  .section{padding:4rem 5vw}
-  .skills-cols{grid-template-columns:1fr}
-  .exp-item{grid-template-columns:1fr;gap:1rem}
-  .trust-item{min-width:120px;padding:0 1rem}
-  footer{flex-direction:column;gap:0.5rem;text-align:center}
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Faizan Khan, .NET and Angular engineer</title>
+<meta name="description" content="Senior .NET and Angular engineer in Lahore building field service, fintech and government systems for teams in the U.S., UK and Denmark.">
+<meta property="og:title" content="Muhammad Faizan Khan, .NET and Angular engineer">
+<meta property="og:description" content="Field service, fintech and government systems, shown running.">
+<meta property="og:image" content="https://project-1tmaa.vercel.app/media/worqwize.jpg">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="#">MFK<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#projects">Projects</a></li>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="#top" aria-label="Muhammad Faizan Khan, back to top">Faizan Khan</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn--small" href="#contact">Contact</a></li>
     </ul>
-    <a href="mailto:Engr.FaizanKhan.123@gmail.com" class="nav-cta">Hire Me</a>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow"><div class="hero-dot"></div>Open to new projects</div>
-    <h1 class="hero-name">Enterprise<br><em>Software Engineer</em></h1>
-    <p class="hero-pitch">I help businesses ship <strong>scalable .NET &amp; Angular systems</strong> — from government platforms serving 110M citizens to fintech solutions processing PKR 5B+ annually. Your next product, built right.</p>
-    <div class="hero-actions">
-      <a href="mailto:Engr.FaizanKhan.123@gmail.com" class="btn-gold">✉ Let's Talk</a>
-      <a href="#projects" class="btn-ghost">See My Work ↓</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="availability-badge"><div class="avail-dot"></div>Available for work</div>
-    <canvas id="hero3d" width="420" height="420"></canvas>
-  </div>
-</section>
-
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-inner">
-    <div class="trust-item"><span class="trust-num">3.5+</span><span class="trust-label">Years Experience</span></div>
-    <div class="trust-item"><span class="trust-num">110M</span><span class="trust-label">Citizens Served</span></div>
-    <div class="trust-item"><span class="trust-num">1M+</span><span class="trust-label">Monthly Active Users</span></div>
-    <div class="trust-item"><span class="trust-num">12+</span><span class="trust-label">Gov. Platforms Built</span></div>
-    <div class="trust-item"><span class="trust-num">PKR 5B+</span><span class="trust-label">Transactions Processed</span></div>
-    <div class="trust-item"><span class="trust-num">3</span><span class="trust-label">Countries Served</span></div>
-  </div>
-</div>
-
-<!-- SERVICES -->
-<section class="section services-section" id="services">
-  <div class="section-inner">
-    <div class="section-tag">What I Can Do For You</div>
-    <h2 class="section-title">Services That Deliver Results</h2>
-    <p class="section-subtitle">Whether you're a startup needing a solid foundation or an enterprise modernizing legacy systems, I bring proven expertise to every engagement.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="svc-number">01</div>
-        <div class="svc-title">Enterprise .NET Development</div>
-        <p class="svc-desc">Production-grade ASP.NET Core APIs, microservices, and full backend systems built for scale, security, and maintainability. I've shipped across .NET 3.1, 5, 6, and 8.</p>
-        <div class="svc-tags"><span class="svc-tag">.NET Core</span><span class="svc-tag">ASP.NET MVC</span><span class="svc-tag">REST APIs</span><span class="svc-tag">gRPC</span><span class="svc-tag">SOAP</span></div>
-      </div>
-      <div class="service-card">
-        <div class="svc-number">02</div>
-        <div class="svc-title">Angular Frontend &amp; Micro-frontends</div>
-        <p class="svc-desc">Fast, accessible Angular apps and micro-frontend architectures that scale independently. Your users get a polished experience; your team gets deployment freedom.</p>
-        <div class="svc-tags"><span class="svc-tag">Angular</span><span class="svc-tag">TypeScript</span><span class="svc-tag">Micro-frontends</span><span class="svc-tag">RxJS</span></div>
-      </div>
-      <div class="service-card">
-        <div class="svc-number">03</div>
-        <div class="svc-title">Fintech &amp; Payment Systems</div>
-        <p class="svc-desc">Secure transaction platforms, real-time trading dashboards, and investment management tools. I've built systems handling billions in annual transaction volume for U.S. credit unions.</p>
-        <div class="svc-tags"><span class="svc-tag">Stripe</span><span class="svc-tag">Multi-tenant</span><span class="svc-tag">Keycloak</span><span class="svc-tag">JWT/OAuth</span></div>
-      </div>
-      <div class="service-card">
-        <div class="svc-number">04</div>
-        <div class="svc-title">Government &amp; Enterprise ERP</div>
-        <p class="svc-desc">Complex administrative systems, CRM platforms, and e-governance portals. Proven experience integrating across 12+ government departments with 1M+ monthly users.</p>
-        <div class="svc-tags"><span class="svc-tag">ERP</span><span class="svc-tag">CRM</span><span class="svc-tag">E-governance</span><span class="svc-tag">Microservices</span></div>
-      </div>
-      <div class="service-card">
-        <div class="svc-number">05</div>
-        <div class="svc-title">Database Design &amp; Optimization</div>
-        <p class="svc-desc">Efficient relational schemas, query optimization, and data architecture for SQL Server and MySQL. I design databases that stay fast when your user base grows 10x.</p>
-        <div class="svc-tags"><span class="svc-tag">SQL Server</span><span class="svc-tag">MySQL</span><span class="svc-tag">Stored Procs</span><span class="svc-tag">Performance</span></div>
-      </div>
-      <div class="service-card">
-        <div class="svc-number">06</div>
-        <div class="svc-title">Cloud, DevOps &amp; Integrations</div>
-        <p class="svc-desc">Azure deployments, CI/CD pipelines, IIS configurations, and third-party integrations (Stripe, Twilio, Zoom, Mixpanel, Sanity CMS). From code to production, end to end.</p>
-        <div class="svc-tags"><span class="svc-tag">Azure</span><span class="svc-tag">Azure DevOps</span><span class="svc-tag">CI/CD</span><span class="svc-tag">Firebase</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section projects-section" id="projects">
-  <div class="section-inner">
-    <div class="section-tag">Proof of Work</div>
-    <h2 class="section-title">Real Projects. Real Impact.</h2>
-    <p class="section-subtitle">Each project below is a live system used by real people — not a demo or side project. Scale, complexity, and outcomes are verified.</p>
-    <div class="proj-grid">
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">💳</div>
-            <div class="proj-org-badge">Bingeable Technologies</div>
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <figure class="hero__reel" data-loop>
+        <video muted loop playsinline preload="auto" poster="media/worqwize.jpg" width="1600" height="724" aria-label="WorqWize screen recording: the project board, the dashboard and a QuickBooks sync">
+          <source src="media/worqwize.mp4" type="video/mp4">
+        </video>
+        <figcaption class="label">
+          <span>WorqWize, field service software: dispatch, estimates, invoicing, QuickBooks sync.</span>
+          <button class="btn btn--small" type="button" data-loop-toggle aria-label="Pause the WorqWize recording">Pause</button>
+        </figcaption>
+      </figure>
+      <div class="hero__base grid">
+        <h1>Muhammad Faizan Khan</h1>
+        <div class="hero__side">
+          <p class="lead">Senior .NET and Angular engineer building field service, fintech and government systems.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~01e565fa0b66eb131c" target="_blank" rel="noopener">Hire me on Upwork</a>
+            <a class="btn" href="#work">See the work</a>
           </div>
-          <div class="proj-name">Affinity Plus — Fintech Platform</div>
-          <div class="proj-impact">Real-time trading &amp; investment management for U.S. credit unions</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">Multi-tenant fintech platform serving thousands of active investors across multiple American credit union clients. Features real-time portfolio analytics, investment management, and micro-frontend architecture enabling independent deployments per client.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">Angular</span><span class="proj-tech">.NET Core</span><span class="proj-tech">Micro-frontends</span><span class="proj-tech">gRPC</span><span class="proj-tech">Keycloak</span><span class="proj-tech">Mixpanel</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">🚗</div>
-            <div class="proj-org-badge">PITB — Govt. of Punjab</div>
-          </div>
-          <div class="proj-name">Motor Vehicle Registration System</div>
-          <div class="proj-impact">Millions of vehicles registered across Punjab province</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">Microservices-based API ecosystem for Punjab's Excise, Taxation &amp; Narcotics Control Department. Digitized the entire vehicle registration workflow for a province of 110M+ citizens — reducing paperwork and processing time significantly.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">ASP.NET Core</span><span class="proj-tech">Microservices</span><span class="proj-tech">SQL Server</span><span class="proj-tech">Angular</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">🏛️</div>
-            <div class="proj-org-badge">PITB</div>
-          </div>
-          <div class="proj-name">Chief Minister's Office ERP</div>
-          <div class="proj-impact">Enterprise workflow automation for Punjab's highest office</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">Comprehensive ERP system for the Chief Minister's Office automating internal documentation, directives, letters, and cross-departmental administrative workflows. Built for reliability and auditability at the highest levels of government.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">Angular</span><span class="proj-tech">ASP.NET Core</span><span class="proj-tech">REST APIs</span><span class="proj-tech">SQL Server</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">💬</div>
-            <div class="proj-org-badge">PITB</div>
-          </div>
-          <div class="proj-name">Citizens Complaint CRM</div>
-          <div class="proj-impact">Auto-escalation routing across all administrative levels</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">Citizen-centric complaint management platform with intelligent time-based hierarchical escalation. Complaints automatically route up the administrative chain if unresolved, ensuring accountability across Punjab's government departments.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">.NET Core</span><span class="proj-tech">Angular</span><span class="proj-tech">CRM</span><span class="proj-tech">Automation</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">🔗</div>
-            <div class="proj-org-badge">Nodlays (UK)</div>
-          </div>
-          <div class="proj-name">IT Valet — Freelancing Marketplace</div>
-          <div class="proj-impact">Full marketplace with escrow payments &amp; Zoom integration</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">End-to-end freelancing platform with real-time chat, Zoom session integration, Stripe escrow payments, hourly tracking, custom scheduling calendar, and availability management — a complete marketplace for IT professionals.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">ASP.NET</span><span class="proj-tech">Stripe</span><span class="proj-tech">Twilio</span><span class="proj-tech">WebSockets</span><span class="proj-tech">Zoom API</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-header">
-          <div class="proj-icon-row">
-            <div class="proj-icon">🌍</div>
-            <div class="proj-org-badge">Nodlays — WHO Project</div>
-          </div>
-          <div class="proj-name">WHO Multilingual Survey System</div>
-          <div class="proj-impact">Arabic, Spanish, French &amp; English for global health studies</div>
-        </div>
-        <div class="proj-body">
-          <p class="proj-desc">Survey execution platform built for the World Health Organization supporting complex multi-lingual research designs in four languages. Handles branching logic, respondent management, and result aggregation for international health studies.</p>
-          <div class="proj-stack">
-            <span class="proj-tech">ASP.NET</span><span class="proj-tech">i18n</span><span class="proj-tech">MySQL</span><span class="proj-tech">JavaScript</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-  <div class="section-inner">
-    <div class="section-tag">Career History</div>
-    <h2 class="section-title">Where I've Built Things</h2>
-    <p class="section-subtitle">3.5 years across startups, UK firms, and Pakistan's largest government technology agency.</p>
-    <div class="exp-timeline">
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Apr 2024 — Present</div>
-          <div class="exp-company">Bingeable Technologies</div>
-          <div class="exp-loc">Islamabad, Pakistan</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Software Engineer</div>
-          <p class="exp-desc">Delivering enterprise-grade fintech solutions for U.S. credit unions within a focused 6-person team. Responsible for architecture decisions, full-stack delivery, and integrating enterprise identity management.</p>
-          <ul class="exp-highlights">
-            <li>Architected Angular micro-frontend system enabling fully independent deployments per client</li>
-            <li>Integrated Keycloak identity management with JWT + OAuth2 for multi-tenant security</li>
-            <li>Built .NET Core microservices communicating via gRPC for high-performance data exchange</li>
-            <li>Implemented Mixpanel analytics pipeline for product usage insights across investor base</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">Angular</span><span class="exp-tag">Micro-frontends</span><span class="exp-tag">.NET Core</span><span class="exp-tag">gRPC</span><span class="exp-tag">Keycloak</span><span class="exp-tag">Sanity CMS</span><span class="exp-tag">Mixpanel</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Feb 2023 — Apr 2024</div>
-          <div class="exp-company">PITB — Govt. of Punjab</div>
-          <div class="exp-loc">Lahore, Pakistan</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Software Engineer</div>
-          <p class="exp-desc">Developed enterprise web systems for Punjab Information Technology Board — the agency responsible for digital transformation of Pakistan's largest province. Built and maintained platforms serving over 1 million citizens monthly.</p>
-          <ul class="exp-highlights">
-            <li>Delivered REST APIs with ASP.NET Core across multiple platforms serving 1M+ monthly users</li>
-            <li>Reduced production incidents from 8+ to under 3 per quarter through systematic quality improvements</li>
-            <li>Drove 15% defect reduction by introducing coding standards and review processes</li>
-            <li>Integrated across 12+ government department systems for data sharing and workflow automation</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">ASP.NET Core</span><span class="exp-tag">Microservices</span><span class="exp-tag">Angular</span><span class="exp-tag">SQL Server</span><span class="exp-tag">E-governance</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Apr 2022 — Feb 2023</div>
-          <div class="exp-company">Nodlays</div>
-          <div class="exp-loc">Remote — UK</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Software Engineer</div>
-          <p class="exp-desc">Built and maintained secure web services for a UK-based software firm, handling 500K+ customer records monthly across multiple product lines — from a learning management system to a WHO-commissioned multilingual survey platform.</p>
-          <ul class="exp-highlights">
-            <li>Cut issue resolution time by 20% through improved LMS and Issue Logging System workflows</li>
-            <li>Built full freelancing marketplace (IT Valet) with Stripe escrow, Zoom, and real-time chat</li>
-            <li>Delivered WHO Multilingual Survey System supporting Arabic, Spanish, French, and English</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">ASP.NET</span><span class="exp-tag">REST APIs</span><span class="exp-tag">JavaScript</span><span class="exp-tag">MySQL</span><span class="exp-tag">Stripe</span><span class="exp-tag">Twilio</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- WHY ME -->
-<section class="section why-section">
-  <div class="section-inner">
-    <div class="section-tag" style="color:var(--gold-light)">Why Hire Me</div>
-    <h2 class="section-title" style="color:#fff">You Don't Just Get Code.<br>You Get a Proven Engineer.</h2>
-    <div class="why-grid">
-      <div class="why-card">
-        <span class="why-icon">⚡</span>
-        <div class="why-title">Delivery-Focused</div>
-        <p class="why-text">I don't just build features — I ship them. Proven track record of 25% faster delivery cycles through disciplined engineering practices and clear communication.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">🏗️</span>
-        <div class="why-title">Scales With You</div>
-        <p class="why-text">Systems I design handle millions of users from day one. Architecture decisions that cost nothing now save everything later — I've seen what breaks at scale.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">🔒</span>
-        <div class="why-title">Enterprise-Grade Security</div>
-        <p class="why-text">Fintech and government work demands the highest security standards. JWT, OAuth2, Keycloak, multi-tenant isolation — your data and your users stay protected.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">🌐</span>
-        <div class="why-title">Remote-Ready</div>
-        <p class="why-text">Currently working with U.S. clients remotely. Experienced with async workflows, timezone overlap, and the communication clarity that distributed teams require.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">📉</span>
-        <div class="why-title">Fewer Bugs, Less Downtime</div>
-        <p class="why-text">Cut production incidents from 8+ to under 3 per quarter at PITB. I treat reliability as a feature, not an afterthought — because your uptime is your reputation.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">🎯</span>
-        <div class="why-title">End-to-End Ownership</div>
-        <p class="why-text">From database design to CI/CD pipeline to frontend polish — I cover the full stack. One engineer, full ownership, no coordination gaps between specialisms.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section skills-section" id="skills">
-  <div class="section-inner">
-    <div class="section-tag">Technical Skills</div>
-    <h2 class="section-title">Tech I Work With Daily</h2>
-    <div class="skills-cols">
-      <div>
-        <div class="skill-group">
-          <div class="skill-group-name">Backend &amp; APIs</div>
-          <div class="skill-item"><span class="skill-name">.NET Core / ASP.NET</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">REST APIs / SOAP</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Microservices / gRPC</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">SQL Server / MySQL</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Keycloak / JWT / OAuth2</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="skill-group">
-          <div class="skill-group-name">Frontend &amp; DevOps</div>
-          <div class="skill-item"><span class="skill-name">Angular / TypeScript</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">JavaScript / HTML / CSS</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Azure / IIS / Firebase</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Git / Azure DevOps / CI-CD</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Stripe / Twilio / Mixpanel</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
         </div>
       </div>
     </div>
-    <div class="all-tags">
-      <span class="tag-pill">.NET Core 3.1/5/6/8</span><span class="tag-pill">Angular</span><span class="tag-pill">TypeScript</span><span class="tag-pill">JavaScript</span><span class="tag-pill">ASP.NET MVC</span><span class="tag-pill">Microservices</span><span class="tag-pill">gRPC</span><span class="tag-pill">REST</span><span class="tag-pill">SOAP</span><span class="tag-pill">SQL Server</span><span class="tag-pill">MySQL</span><span class="tag-pill">Keycloak</span><span class="tag-pill">Azure</span><span class="tag-pill">IIS</span><span class="tag-pill">Firebase</span><span class="tag-pill">Git</span><span class="tag-pill">GitHub</span><span class="tag-pill">GitLab</span><span class="tag-pill">Azure DevOps</span><span class="tag-pill">Jira</span><span class="tag-pill">Stripe</span><span class="tag-pill">Twilio</span><span class="tag-pill">Sanity CMS</span><span class="tag-pill">HTML5</span><span class="tag-pill">CSS3</span><span class="tag-pill">Bootstrap</span><span class="tag-pill">Postman</span>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA / CONTACT -->
-<section class="cta-section" id="contact">
-  <div class="cta-inner">
-    <div class="cta-eyebrow"><div class="hero-dot"></div>Ready to Work Together</div>
-    <h2 class="cta-title">Let's Build Something<br><em>Remarkable</em></h2>
-    <p class="cta-desc">Whether you need a new system built from scratch or an existing platform modernized, I'm ready to bring enterprise-grade engineering to your next project. Remote engagements welcome worldwide.</p>
-    <div class="cta-contacts">
-      <a href="mailto:Engr.FaizanKhan.123@gmail.com" class="cta-link"><div class="cta-link-icon">✉</div>Engr.FaizanKhan.123@gmail.com</a>
-      <a href="tel:+923057955887" class="cta-link"><div class="cta-link-icon">☎</div>+92-305-7955887</a>
-      <a href="https://linkedin.com/in/muhammad-faizan-fayyaz-khan" target="_blank" class="cta-link"><div class="cta-link-icon">in</div>LinkedIn — Muhammad Faizan Khan</a>
-      <a href="https://www.upwork.com" target="_blank" class="cta-link"><div class="cta-link-icon">↗</div>Hire on Upwork</a>
+  <section id="work">
+    <div class="container">
+      <div class="head grid">
+        <h2>Recorded from the live sites</h2>
+        <p class="lead">Eight-second captures of each public link, September 2026.</p>
+      </div>
+      <div class="grid">
+        <div class="work__list" role="tablist" aria-orientation="vertical" aria-label="Projects">
+          <button type="button" role="tab" id="t-gm" aria-controls="p-gm" aria-selected="true"><span class="work__name">GraceMedia</span><span class="label">Video streaming, AQZ Solutions, 2025</span></button>
+          <button type="button" role="tab" id="t-ap" aria-controls="p-ap" aria-selected="false"><span class="work__name">Affinity Plus</span><span class="label">Fintech, Bingeable Technologies, 2024</span></button>
+          <button type="button" role="tab" id="t-crm" aria-controls="p-crm" aria-selected="false"><span class="work__name">Citizens Complaint CRM</span><span class="label">GovTech, PITB, 2023</span></button>
+          <button type="button" role="tab" id="t-all" aria-controls="p-all" aria-selected="false"><span class="work__name">Accredited Lead Lab</span><span class="label">Real estate, Nodlays (UK), 2022</span></button>
+        </div>
+        <div class="work__panels">
+          <figure class="work__panel" role="tabpanel" id="p-gm" aria-labelledby="t-gm" data-loop>
+            <video muted loop playsinline preload="metadata" poster="media/gracemedia.jpg" width="1280" height="720" aria-label="GraceMedia catalogue screen recording"><source src="media/gracemedia.mp4" type="video/mp4"></video>
+            <figcaption class="work__caption">
+              <p>HLS transcoding from 240p to 2160p, with job progress pushed live to Angular.</p>
+              <button class="btn btn--small" type="button" data-loop-toggle aria-label="Pause the GraceMedia recording">Pause</button>
+              <a class="label" href="https://devapp.gracemedia.app" target="_blank" rel="noopener">devapp.gracemedia.app</a>
+            </figcaption>
+          </figure>
+          <figure class="work__panel" role="tabpanel" id="p-ap" aria-labelledby="t-ap" data-loop>
+            <video muted loop playsinline preload="metadata" poster="media/affinity-plus.jpg" width="1280" height="720" aria-label="Affinity Plus onboarding screen recording"><source src="media/affinity-plus.mp4" type="video/mp4"></video>
+            <figcaption class="work__caption">
+              <p>Investing and practice trading for U.S. credit unions, themed per tenant.</p>
+              <button class="btn btn--small" type="button" data-loop-toggle aria-label="Pause the Affinity Plus recording">Pause</button>
+              <a class="label" href="https://affinityplus.tappengine.com/" target="_blank" rel="noopener">affinityplus.tappengine.com</a>
+            </figcaption>
+          </figure>
+          <figure class="work__panel" role="tabpanel" id="p-crm" aria-labelledby="t-crm" data-loop>
+            <video muted loop playsinline preload="metadata" poster="media/cm-complaint-crm.jpg" width="1280" height="720" aria-label="Citizens Complaint CRM sign-in screen recording"><source src="media/cm-complaint-crm.mp4" type="video/mp4"></video>
+            <figcaption class="work__caption">
+              <p>Complaints climb the administrative chain when nobody resolves them in time.</p>
+              <button class="btn btn--small" type="button" data-loop-toggle aria-label="Pause the CRM recording">Pause</button>
+              <a class="label" href="https://crm.punjab.gov.pk" target="_blank" rel="noopener">crm.punjab.gov.pk</a>
+            </figcaption>
+          </figure>
+          <figure class="work__panel" role="tabpanel" id="p-all" aria-labelledby="t-all" data-loop>
+            <video muted loop playsinline preload="metadata" poster="media/accredited-lead-lab.jpg" width="1280" height="720" aria-label="Accredited Lead Lab sign-in screen recording"><source src="media/accredited-lead-lab.mp4" type="video/mp4"></video>
+            <figcaption class="work__caption">
+              <p>Call and SMS tracking for real-estate leads, on Twilio Voice and Messaging.</p>
+              <button class="btn btn--small" type="button" data-loop-toggle aria-label="Pause the Accredited Lead Lab recording">Pause</button>
+              <a class="label" href="http://accreditedleadlab.com/" target="_blank" rel="noopener">accreditedleadlab.com</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
-    <div class="cta-actions">
-      <a href="mailto:Engr.FaizanKhan.123@gmail.com" class="btn-gold" style="font-size:1.05rem;padding:16px 32px">Start a Conversation →</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <span>© 2025 Muhammad Faizan Khan — Enterprise Software Engineer</span>
-  <span>Islamabad, Pakistan · Available Remotely Worldwide</span>
+  <section id="case">
+    <div class="container">
+      <div class="head grid">
+        <h2>How a GraceMedia upload becomes HLS</h2>
+        <p class="lead">The pipeline I built at AQZ Solutions, defined in CloudFormation.</p>
+      </div>
+      <ol class="strip">
+        <li><h3>S3</h3><p>The source video lands in a bucket.</p></li>
+        <li><h3>MediaConvert</h3><p>Transcodes it to HLS, 240p to 2160p.</p></li>
+        <li><h3>EventBridge</h3><p>Emits every job state change.</p></li>
+        <li><h3>Lambda</h3><p>Handles the event in Node.js or .NET.</p></li>
+        <li><h3>Server-sent events</h3><p>Push progress to the open browser.</p></li>
+        <li><h3>Angular</h3><p>Shows the job moving, live.</p></li>
+      </ol>
+      <p class="label case__note">Playback runs through CloudFront, an HLS key-delivery Lambda and cached Cognito credentials.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container sheet">
+      <h2>What you can hire me for</h2>
+      <dl>
+        <div><dt>APIs and backends</dt><dd>.NET 8, ASP.NET Core, gRPC, CQRS, microservices</dd></div>
+        <div><dt>Web front ends</dt><dd>Angular, RxJS, React, TypeScript</dd></div>
+        <div><dt>Cloud</dt><dd>AWS Lambda, MediaConvert, S3, Azure Functions</dd></div>
+        <div><dt>Data</dt><dd>SQL Server, Cosmos DB, MongoDB, MySQL</dd></div>
+        <div><dt>Sign-in and payments</dt><dd>Keycloak, Azure AD, Stripe, QuickBooks</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="well grained" aria-labelledby="scale">
+    <div class="container">
+      <h2 id="scale" class="visually-hidden">Scale</h2>
+      <dl class="figures">
+        <div><dt>monthly users on the Punjab government platforms I worked on at PITB</dt><dd>1M+</dd></div>
+        <div><dt>government department systems integrated across those platforms</dt><dd>12+</dd></div>
+        <div><dt>Bilka, føtex and Netto stores behind the Salling Group APIs</dt><dd>1,500+</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="head grid">
+        <h2>Six teams since 2022</h2>
+        <p class="lead">Product companies, a UK agency and Punjab’s government IT board.</p>
+      </div>
+      <ol class="cv">
+        <li><time class="label" datetime="2024-04">Apr 2024 to now</time><h3>Bingeable Technologies</h3><p class="cv__role">Senior Software Engineer</p><p class="cv__work"><a href="https://worqwize.com" target="_blank" rel="noopener">WorqWize</a>, <a href="https://affinityplus.tappengine.com/" target="_blank" rel="noopener">Affinity Plus</a></p></li>
+        <li><time class="label" datetime="2025-06">Jun 2025 to Jun 2026</time><h3>AQZ Solutions</h3><p class="cv__role">Full Stack Developer</p><p class="cv__work"><a href="https://devapp.gracemedia.app" target="_blank" rel="noopener">GraceMedia</a> streaming and transcoding</p></li>
+        <li><time class="label" datetime="2025-11">Nov 2025 to May 2026</time><h3>Mobitech Solutions</h3><p class="cv__role">Senior Software Engineer</p><p class="cv__work"><a href="https://msd-private-label.azurewebsites.net/" target="_blank" rel="noopener">Salling Group</a> private label, 13,000+ products</p></li>
+        <li><time class="label" datetime="2024-05">May 2024 to Feb 2025</time><h3>Tech Supa</h3><p class="cv__role">Senior Software Engineer</p><p class="cv__work">Cruise Point, on-board events with offline playback</p></li>
+        <li><time class="label" datetime="2023-02">Feb 2023 to Apr 2024</time><h3>PITB, Government of Punjab</h3><p class="cv__role">Software Engineer</p><p class="cv__work">Motor Vehicle Registration, CM Office E-Directives, <a href="https://crm.punjab.gov.pk" target="_blank" rel="noopener">Complaint CRM</a></p></li>
+        <li><time class="label" datetime="2022-04">Apr 2022 to Feb 2023</time><h3>Nodlays (UK)</h3><p class="cv__role">Software Engineer</p><p class="cv__work"><a href="https://github.com/itxfb/IT---Butler" target="_blank" rel="noopener">IT Valet</a>, <a href="https://github.com/itxfb/ClinicalWebApp" target="_blank" rel="noopener">OpenBio</a>, <a href="https://github.com/itxfb/WHO-Survey-System" target="_blank" rel="noopener">WHO survey system</a></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact well grained">
+    <div class="container">
+      <div class="grid">
+        <div class="contact__head">
+          <h2>Tell me what you’re building</h2>
+          <p class="lead">Based in Lahore, working remotely with teams in the U.S., UK and Denmark.</p>
+        </div>
+        <div class="contact__side">
+          <dl>
+            <div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~01e565fa0b66eb131c" target="_blank" rel="noopener">Muhammad Faizan Khan</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:Engr.FaizanKhan.123@gmail.com">Engr.FaizanKhan.123@gmail.com</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/m-faizan-f-khan" target="_blank" rel="noopener">in/m-faizan-f-khan</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/itxfb" target="_blank" rel="noopener">itxfb</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+923057955887">+92 305 7955887</a></dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~01e565fa0b66eb131c" target="_blank" rel="noopener">Hire me on Upwork</a>
+            <a class="btn" href="mailto:Engr.FaizanKhan.123@gmail.com">Email me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="sign">Thanks for looking. Faizan</p>
+    <p class="label">Lahore, <time datetime="2026-11">November 2026</time>. © 2026 Muhammad Faizan Khan.</p>
+  </div>
 </footer>
 
 <script>
-(function(){
-  const canvas = document.getElementById('hero3d');
-  const ctx = canvas.getContext('2d');
-  let W = canvas.width, H = canvas.height;
-  let t = 0, angleY = 0, angleX = 0.3;
-
-  const GOLD = '#c8933a';
-  const GOLD_LIGHT = '#e8b96a';
-  const BLUE = '#1e4fd8';
-  const INK = '#1a1f2e';
-
-  const labels = ['ASP.NET','Angular','Micro-SVC','SQL DB','gRPC','Fintech'];
-
-  function resize(){
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const size = Math.min(rect.width, 460);
-    canvas.style.width = size + 'px';
-    canvas.style.height = size + 'px';
-  }
-
-  function cx(){ return W/2; }
-  function cy(){ return H/2; }
-  function S(){ return Math.min(W,H) * 0.28; }
-
-  function project(x, y, z){
-    const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
-    const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
-    const y1 = y*cosX - z*sinX;
-    const z1 = y*sinX + z*cosX;
-    const x2 = x*cosY + z1*sinY;
-    const z2 = -x*sinY + z1*cosY;
-    const fov = 900;
-    const sc = fov / (fov + z2 + S()*0.6);
-    return { x: cx() + x2*sc, y: cy() + y1*sc, z: z2, sc };
-  }
-
-  function getVerts(){
-    const s = S();
-    return [
-      [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
-      [-s,-s, s],[s,-s, s],[s,s, s],[-s,s, s]
-    ];
-  }
-
-  const faces = [
-    [0,1,2,3],[4,5,6,7],
-    [0,1,5,4],[2,3,7,6],
-    [0,3,7,4],[1,2,6,5]
-  ];
-
-  function drawFrame(){
-    t++;
-    angleY += 0.009;
-    angleX = 0.32 + 0.08 * Math.sin(t * 0.012);
-
-    ctx.clearRect(0, 0, W, H);
-
-    // Background glow
-    const g = ctx.createRadialGradient(cx(), cy(), 0, cx(), cy(), S()*2);
-    g.addColorStop(0, 'rgba(30,79,216,0.06)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.save(); ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx(), cy(), S()*2, 0, Math.PI*2); ctx.fill(); ctx.restore();
-
-    const rawVerts = getVerts();
-    const proj = rawVerts.map(([x,y,z]) => project(x,y,z));
-
-    // Compute face data & sort by depth
-    const faceData = faces.map((face, fi) => {
-      const pts = face.map(vi => proj[vi]);
-      const ax = pts[1].x - pts[0].x, ay = pts[1].y - pts[0].y;
-      const bx = pts[3].x - pts[0].x, by = pts[3].y - pts[0].y;
-      const normal = ax*by - ay*bx;
-      const avgZ = pts.reduce((s, p) => s + p.z, 0) / 4;
-      const avgSc = pts.reduce((s, p) => s + p.sc, 0) / 4;
-      return { face, fi, pts, normal, avgZ, avgSc };
-    });
-    faceData.sort((a, b) => b.avgZ - a.avgZ);
-
-    // Draw faces
-    faceData.forEach(({ fi, pts, normal, avgSc }) => {
-      const visible = normal < 0;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
-      ctx.closePath();
-      if(visible){
-        const faceG = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
-        faceG.addColorStop(0, 'rgba(26,31,46,0.92)');
-        faceG.addColorStop(1, 'rgba(10,14,24,0.88)');
-        ctx.fillStyle = faceG;
-      } else {
-        ctx.fillStyle = 'rgba(5,8,16,0.5)';
-      }
-      ctx.fill(); ctx.restore();
-
-      // Face label on visible faces
-      if(visible){
-        const mx = pts.reduce((s,p)=>s+p.x,0)/4;
-        const my = pts.reduce((s,p)=>s+p.y,0)/4;
-        const pulse = 0.65 + 0.35 * Math.sin(t*0.025 + fi*1.2);
-        const fs = Math.max(10, Math.floor(13 * avgSc * 1.6));
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, pulse * 0.9);
-        ctx.font = `600 ${fs}px 'Plus Jakarta Sans', sans-serif`;
-        ctx.fillStyle = GOLD_LIGHT;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(labels[fi], mx, my);
-        ctx.restore();
-
-        // Circuit dots on face
-        const dotCount = 3;
-        for(let d=0; d<dotCount; d++){
-          const seed = fi * 7.3 + d * 2.9;
-          const ox = (Math.sin(seed) * 0.3) * S() * avgSc;
-          const oy = (Math.cos(seed * 1.7) * 0.25) * S() * avgSc;
-          const blink = 0.3 + 0.7 * Math.abs(Math.sin(t*0.04 + seed));
-          ctx.save();
-          ctx.globalAlpha = 0.4 * blink;
-          ctx.fillStyle = GOLD;
-          ctx.beginPath(); ctx.arc(mx+ox, my+oy+(fs/2+6), Math.max(1, 2.5*avgSc), 0, Math.PI*2); ctx.fill();
-          ctx.restore();
-        }
-      }
-    });
-
-    // Edges
-    const edgeMap = {};
-    faceData.forEach(({ face, pts, normal, avgZ }) => {
-      const vis = normal < 0;
-      for(let i=0; i<4; i++){
-        const a = face[i], b = face[(i+1)%4];
-        const key = [Math.min(a,b), Math.max(a,b)].join('-');
-        if(!edgeMap[key] || avgZ > edgeMap[key].avgZ){
-          edgeMap[key] = { p1: proj[a], p2: proj[b], vis };
-        }
-      }
-    });
-
-    const pulse = 0.7 + 0.3 * Math.sin(t * 0.04);
-    Object.values(edgeMap).forEach(({ p1, p2, vis }) => {
-      ctx.save();
-      ctx.strokeStyle = vis ? GOLD : 'rgba(200,147,58,0.2)';
-      ctx.lineWidth = vis ? 1.5 : 0.7;
-      ctx.globalAlpha = vis ? 0.7 * pulse : 0.2;
-      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-
-      // Traveling particle on visible edges
-      if(vis){
-        const frac = ((t * 0.018 + p1.x * 0.01) % 1 + 1) % 1;
-        const px = p1.x + (p2.x - p1.x) * frac;
-        const py = p1.y + (p2.y - p1.y) * frac;
-        ctx.globalAlpha = 0.9 * pulse;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI*2); ctx.fill();
-      }
-      ctx.restore();
-    });
-
-    // Vertices
-    proj.forEach((p, vi) => {
-      const vp = 0.6 + 0.4 * Math.sin(t*0.07 + vi*1.1);
-      ctx.save();
-      ctx.globalAlpha = 0.9 * vp;
-      ctx.fillStyle = GOLD_LIGHT;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
-      ctx.globalAlpha = 0.2 * vp;
-      ctx.fillStyle = GOLD;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI*2); ctx.fill();
-      ctx.restore();
-    });
-
-    // Floating particles in background
-    for(let i=0; i<24; i++){
-      const seed = i * 113.7;
-      const px = (Math.sin(seed*0.7) * 0.45 + 0.5) * W;
-      const py = (Math.cos(seed*0.5) * 0.45 + 0.5) * H;
-      const drift = Math.sin(t*0.008 + seed) * 12;
-      const alpha = 0.06 + 0.1 * Math.abs(Math.sin(t*0.025 + i));
-      const r = 0.5 + Math.abs(Math.sin(seed)) * 1.2;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = i % 3 === 0 ? GOLD : BLUE;
-      ctx.beginPath(); ctx.arc(px, py + drift, r, 0, Math.PI*2); ctx.fill();
-      ctx.restore();
-    }
-
-    requestAnimationFrame(drawFrame);
-  }
-
-  resize();
-  window.addEventListener('resize', resize);
-  drawFrame();
-})();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-loop]').forEach((el) => {
+  const v = el.querySelector('video'), btn = el.querySelector('[data-loop-toggle]');
+  const s = { seen: false, held: still };
+  const sync = () => {
+    s.seen && !s.held ? v.play().catch(() => {}) : v.pause();
+    btn.textContent = s.held ? 'Play' : 'Pause';
+    btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^(Pause|Play)/, btn.textContent));
+  };
+  btn.addEventListener('click', () => { s.held = !s.held; sync(); });
+  new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(el);
+});
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const pick = (t) => tabs.forEach((x) => {
+  const on = x === t;
+  x.setAttribute('aria-selected', on);
+  x.tabIndex = on ? 0 : -1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+});
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = tabs[(i + d + tabs.length) % tabs.length];
+    pick(n);
+    n.focus();
+  });
+});
+pick(tabs[0]);
 </script>
 </body>
 </html>
-// END HTML
